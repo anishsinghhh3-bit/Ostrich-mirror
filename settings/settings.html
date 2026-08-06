@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ostrich Mirror - Settings</title>
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>🪞 Ostrich Mirror</h1>
+            <span class="subtitle">Settings & Preferences</span>
+        </header>
+
+        <main>
+            <!-- Privacy Section -->
+            <section class="settings-section">
+                <h2>🔒 Privacy & Data</h2>
+                <p class="section-desc">
+                    All data is stored locally on your device. Nothing is ever sent to any server.
+                </p>
+                <div class="settings-group">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <span class="setting-label">Data Retention</span>
+                            <span class="setting-desc">Keep browsing data for analysis</span>
+                        </div>
+                        <div class="setting-control">
+                            <select id="retentionDays">
+                                <option value="1">1 day</option>
+                                <option value="7" selected>7 days</option>
+                                <option value="14">14 days</option>
+                                <option value="30">30 days</option>
+                                <option value="90">90 days</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <span class="setting-label">Max Visits Stored</span>
+                            <span class="setting-desc">Limit storage usage</span>
+                        </div>
+                        <div class="setting-control">
+                            <select id="maxVisits">
+                                <option value="1000">1,000</option>
+                                <option value="5000">5,000</option>
+                                <option value="10000" selected>10,000</option>
+                                <option value="50000">50,000</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ignore List Section -->
+            <section class="settings-section">
+                <h2>🚫 Ignored Domains</h2>
+                <p class="section-desc">
+                    Domains listed here will not be tracked by Ostrich Mirror.
+                </p>
+                <div class="settings-group">
+                    <div class="setting-item">
+                        <div class="setting-info" style="flex:1;">
+                            <span class="setting-label">Add Domain</span>
+                            <span class="setting-desc">e.g., example.com (without https://)</span>
+                        </div>
+                        <div class="setting-control" style="flex:0 0 auto;display:flex;gap:8px;">
+                            <input type="text" id="ignoreInput" placeholder="domain.com" style="width:180px;padding:6px 10px;border:1px solid var(--border-light);border-radius:4px;font-size:13px;background:var(--bg-card);color:var(--text-primary);">
+                            <button id="addIgnoreBtn" class="btn-secondary">Add</button>
+                        </div>
+                    </div>
+                    <div id="ignoreList" style="margin-top:8px;">
+                        <!-- Dynamic list of ignored domains will appear here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analysis Sensitivity -->
+            <section class="settings-section">
+                <h2>🎯 Analysis Sensitivity</h2>
+                <p class="section-desc">
+                    Adjust how sensitive the bias detection should be.
+                </p>
+                <div class="settings-group">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <span class="setting-label">Sensitivity Level</span>
+                            <span class="setting-desc">Higher sensitivity detects more patterns (may produce more alerts)</span>
+                        </div>
+                        <div class="setting-control">
+                            <select id="sensitivity">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Actions -->
+            <section class="settings-section">
+                <h2>📦 Data Actions</h2>
+                <p class="section-desc">
+                    Export or delete your data. All operations are local.
+                </p>
+                <div class="settings-group" style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <button id="exportBtn" class="btn-primary">📥 Export Data (JSON)</button>
+                    <button id="clearBtn" class="btn-danger">🗑️ Clear All Data</button>
+                </div>
+            </section>
+
+            <!-- Extension Info -->
+            <section class="settings-section" style="border-bottom:none;">
+                <h2>ℹ️ About</h2>
+                <div class="settings-group">
+                    <div style="font-size:14px;color:var(--text-secondary);line-height:1.6;">
+                        <p><strong>Ostrich Mirror</strong> v1.0.0</p>
+                        <p>Detects cognitive biases in your browsing: confirmation bias, ostrich effect, and outdated data sources.</p>
+                        <p style="font-size:13px;color:var(--text-muted);margin-top:4px;">
+                            🔒 All data stored locally · No data leaves your device · Open source
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <button id="closeBtn" class="btn-secondary">Close</button>
+            <button id="saveBtn" class="btn-primary">💾 Save Settings</button>
+        </footer>
+    </div>
+
+    <script src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Generate Ostrich Mirror Icons</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #1a1a2e; color: #fff; padding: 20px; text-align: center; }
+        canvas { margin: 10px; border: 2px solid #4a6cf7; border-radius: 8px; background: #1a1a2e; }
+        button { background: #4a6cf7; color: #fff; border: none; padding: 12px 24px; border-radius: 6px; font-size: 16px; cursor: pointer; margin: 10px; }
+        button:hover { background: #3a5bd9; }
+        .downloads a { display: inline-block; margin: 5px; padding: 6px 12px; background: #2ecc71; color: #fff; text-decoration: none; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>🪞 Ostrich Mirror Icon Generator</h1>
+    <p>Click the button below to generate and download all three icon sizes.</p>
+    <button id="generateBtn">Generate & Download Icons</button>
+    <div id="preview"></div>
+
+    <script>
+        function drawIcon(size) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            // Background circle
+            const gradient = ctx.createRadialGradient(size/2, size/2, size*0.1, size/2, size/2, size*0.45);
+            gradient.addColorStop(0, '#4A6CF7');
+            gradient.addColorStop(1, '#1A1A2E');
+            ctx.beginPath();
+            ctx.arc(size/2, size/2, size*0.42, 0, Math.PI*2);
+            ctx.fillStyle = gradient;
+            ctx.fill();
+            ctx.strokeStyle = '#4A6CF7';
+            ctx.lineWidth = size*0.03;
+            ctx.stroke();
+
+            // Mirror oval
+            const mirrorX = size/2;
+            const mirrorY = size*0.48;
+            const mirrorW = size*0.5;
+            const mirrorH = size*0.35;
+            ctx.beginPath();
+            ctx.ellipse(mirrorX, mirrorY, mirrorW/2, mirrorH/2, 0, 0, Math.PI*2);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.strokeStyle = '#B0B0B0';
+            ctx.lineWidth = size*0.02;
+            ctx.stroke();
+
+            // Reflection lines (inside mirror)
+            ctx.strokeStyle = '#A0A0A0';
+            ctx.lineWidth = size*0.015;
+            for (let i = 0; i < 3; i++) {
+                const yOff = (i - 1) * mirrorH * 0.2;
+                ctx.beginPath();
+                ctx.moveTo(mirrorX - mirrorW*0.25, mirrorY + yOff);
+                ctx.quadraticCurveTo(mirrorX, mirrorY + yOff + mirrorH*0.1, mirrorX + mirrorW*0.25, mirrorY + yOff);
+                ctx.stroke();
+            }
+
+            // Ostrich silhouette (simplified)
+            ctx.fillStyle = '#1A1A2E';
+            // Body
+            ctx.beginPath();
+            ctx.ellipse(mirrorX - mirrorW*0.3, mirrorY + mirrorH*0.5, mirrorW*0.2, mirrorH*0.2, 0, 0, Math.PI*2);
+            ctx.fill();
+            // Head
+            ctx.beginPath();
+            ctx.arc(mirrorX - mirrorW*0.45, mirrorY + mirrorH*0.35, mirrorW*0.08, 0, Math.PI*2);
+            ctx.fill();
+            // Neck
+            ctx.beginPath();
+            ctx.moveTo(mirrorX - mirrorW*0.43, mirrorY + mirrorH*0.35);
+            ctx.lineTo(mirrorX - mirrorW*0.35, mirrorY + mirrorH*0.5);
+            ctx.lineTo(mirrorX - mirrorW*0.25, mirrorY + mirrorH*0.5);
+            ctx.lineTo(mirrorX - mirrorW*0.33, mirrorY + mirrorH*0.35);
+            ctx.closePath();
+            ctx.fill();
+
+            // Legs (simple lines)
+            ctx.strokeStyle = '#1A1A2E';
+            ctx.lineWidth = size*0.02;
+            ctx.beginPath();
+            ctx.moveTo(mirrorX - mirrorW*0.25, mirrorY + mirrorH*0.6);
+            ctx.lineTo(mirrorX - mirrorW*0.3, mirrorY + mirrorH*0.8);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(mirrorX - mirrorW*0.15, mirrorY + mirrorH*0.6);
+            ctx.lineTo(mirrorX - mirrorW*0.1, mirrorY + mirrorH*0.8);
+            ctx.stroke();
+
+            // Add subtle border glow
+            ctx.shadowColor = '#4A6CF7';
+            ctx.shadowBlur = size*0.05;
+
+            return canvas;
+        }
+
+        function downloadCanvas(canvas, filename) {
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        document.getElementById('generateBtn').addEventListener('click', function() {
+            const sizes = [16, 48, 128];
+            const previewDiv = document.getElementById('preview');
+            previewDiv.innerHTML = '';
+
+            sizes.forEach(size => {
+                const canvas = drawIcon(size);
+                previewDiv.appendChild(canvas);
+                // Download each
+                downloadCanvas(canvas, `icon${size}.png`);
+            });
+
+            // Also download a generic icon for other sizes (optional)
+            const canvas128 = drawIcon(128);
+            downloadCanvas(canvas128, 'icon128.png');
+
+            // Show success message
+            const msg = document.createElement('p');
+            msg.textContent = '✅ Icons generated and downloaded! Place them in the "icons" folder.';
+            msg.style.color = '#2ecc71';
+            previewDiv.appendChild(msg);
+        });
+    </script>
+</body>
+</html>

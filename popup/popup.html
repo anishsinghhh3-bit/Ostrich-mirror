@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ostrich Mirror</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div id="app">
+        <!-- HEADER -->
+        <header>
+            <div class="logo">
+                <span class="logo-icon">🪞</span>
+                <span class="logo-text">Ostrich Mirror</span>
+            </div>
+            <span class="version">v1.0</span>
+        </header>
+
+        <!-- TAB NAVIGATION -->
+        <nav class="tab-nav" role="tablist">
+            <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">
+                <span class="tab-icon">📊</span>
+                <span class="tab-label">Overview</span>
+            </button>
+            <button class="tab-btn" data-tab="insights" role="tab" aria-selected="false">
+                <span class="tab-icon">🧠</span>
+                <span class="tab-label">Insights</span>
+            </button>
+            <button class="tab-btn" data-tab="categories" role="tab" aria-selected="false">
+                <span class="tab-icon">📂</span>
+                <span class="tab-label">Categories</span>
+            </button>
+        </nav>
+
+        <!-- TAB CONTENT -->
+        <div class="tab-content">
+            <!-- Overview Tab -->
+            <div id="tab-overview" class="tab-panel active" role="tabpanel">
+                <div id="overview-content">
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Loading your information profile...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Insights Tab -->
+            <div id="tab-insights" class="tab-panel" role="tabpanel">
+                <div id="insights-content">
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Analyzing your browsing patterns...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories Tab -->
+            <div id="tab-categories" class="tab-panel" role="tabpanel">
+                <div id="categories-content">
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Building category breakdown...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer>
+            <button id="refreshBtn" class="footer-btn">
+                <span class="btn-icon">⟳</span>
+                Refresh
+            </button>
+            <button id="settingsBtn" class="footer-btn settings-btn">
+                <span class="btn-icon">⚙️</span>
+                Settings
+            </button>
+        </footer>
+
+        <!-- PRIVACY NOTICE -->
+        <div class="privacy-notice">
+            🔒 All data stored locally · No data leaves your device
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

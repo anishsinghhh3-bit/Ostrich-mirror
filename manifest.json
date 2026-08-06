@@ -1,0 +1,40 @@
+{
+    "manifest_version": 3,
+    "name": "Ostrich Mirror",
+    "version": "1.0.0",
+    "description": "Detects and gently alerts you to the information you're actively avoiding.",
+    "permissions": [
+        "storage",
+        "alarms",
+        "scripting"
+    ],
+    "host_permissions": [
+        "https://*/*",
+        "http://*/*"
+    ],
+    "background": {
+        "service_worker": "background/background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": ["https://*/*", "http://*/*"],
+            "js": ["content/content.js"],
+            "run_at": "document_idle"
+        }
+    ],
+    "action": {
+        "default_popup": "popup/popup.html",
+        "default_title": "Ostrich Mirror"
+    },
+    "icons": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    },
+    "web_accessible_resources": [
+        {
+            "resources": ["settings/settings.html", "welcome.html"],
+            "matches": ["<all_urls>"]
+        }
+    ]
+}
